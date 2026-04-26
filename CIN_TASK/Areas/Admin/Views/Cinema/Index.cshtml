@@ -1,0 +1,72 @@
+﻿@model IEnumerable<CIN_TASK.Models.Cinema>
+
+@{
+    ViewData["Title"] = "Cinemas List";
+}
+
+<div class="container-fluid p-4">
+    <div class="d-sm-flex align-items-center justify-content-between mb-4">
+        <h1 class="h3 mb-0 text-gray-800">Cinema Management</h1>
+        <a asp-action="Create" class="btn btn-sm btn-primary shadow-sm">
+            <i class="fas fa-plus fa-sm text-white-50"></i> Add New Cinema
+        </a>
+    </div>
+
+    <div class="card shadow mb-4">
+        <div class="card-header py-3">
+            <h6 class="m-0 font-weight-bold text-primary">All Cinemas</h6>
+        </div>
+        <div class="card-body">
+            <div class="table-responsive">
+                <table class="table table-bordered" width="100%" cellspacing="0">
+                    <thead class="thead-light">
+                        <tr>
+                            <th>Cinema Name</th>
+                            <th>Description</th>
+                            <th>Logo</th>
+                            <th class="text-center">Actions</th>
+                        </tr>
+                    </thead>
+                    <tbody>
+                        @if (Model != null && Model.Any())
+                        {
+                            @foreach (var item in Model)
+                            {
+                                <tr>
+                                    <td class="align-middle"><strong>@item.Name</strong></td>
+                                    <td class="align-middle">@item.Description</td>
+                                    <td class="text-center align-middle">
+                                        @if (!string.IsNullOrEmpty(item.Logo))
+                                        {
+                                            <img src="/images/@item.Logo" style="width:60px; height:60px; object-fit:cover; border-radius:5px;" />
+                                        }
+                                        else
+                                        {
+                                            <span class="badge badge-secondary">No Logo</span>
+                                        }
+                                    </td>
+                                    <td class="text-center align-middle">
+                                        <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-info btn-sm">Edit</a>
+                                        <form asp-action="Delete" asp-route-id="@item.Id" method="post" style="display:inline">
+                                            <button type="submit" class="btn btn-danger" onclick="return confirm('Are you sure')">
+                                                Delete
+                                            </button>
+                                        </form>
+                                    </td>
+                                </tr>
+                            }
+                        }
+                        else
+                        {
+                            <tr>
+                                <td colspan="4" class="text-center py-4 text-muted">
+                                    No cinemas found.
+                                </td>
+                            </tr>
+                        }
+                    </tbody>
+                </table>
+            </div>
+        </div>
+    </div>
+</div>

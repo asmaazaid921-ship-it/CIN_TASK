@@ -1,0 +1,32 @@
+﻿@model Actor
+
+<div class="container-fluid p-4">
+    <div class="card shadow">
+        <div class="card-header bg-primary text-white">
+            <h4>Add New Actor</h4>
+        </div>
+        <div class="card-body">
+            <form asp-action="Create" method="post" enctype="multipart/form-data">
+                <div class="form-group mb-3">
+                    <label asp-for="FullName" class="control-label">Full Name</label>
+                    <input asp-for="FullName" class="form-control" />
+                </div>
+
+                <div class="form-group mb-3">
+                    <label asp-for="Bio" class="control-label">Biography</label>
+                    <textarea asp-for="Bio" class="form-control" rows="4"></textarea>
+                </div>
+
+                <div class="form-group mb-4">
+                    <label class="control-label">Profile Picture</label>
+                    <input type="file" name="profilePicture" class="form-control" />
+                </div>
+
+                <div class="form-group">
+                    <button type="submit" class="btn btn-success">Save</button>
+                    <a asp-action="Index" class="btn btn-secondary">Back</a>
+                </div>
+            </form>
+        </div>
+    </div>
+</div>
